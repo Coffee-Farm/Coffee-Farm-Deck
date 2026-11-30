@@ -1,4 +1,4 @@
-url: "https://coffee-farm.co.uk"
-baseurl: ""
+url: "https://coffee-farm.github.io"
+baseurl: "/Coffee-Farm-Deck"
 plugins:
   - jekyll-feed
