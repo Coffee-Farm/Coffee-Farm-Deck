@@ -1,0 +1,4 @@
+url: "https://coffee-farm.co.uk"
+baseurl: ""
+plugins:
+  - jekyll-feed

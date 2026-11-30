@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Coffee Farm Instagram posts</title>
+    <link>http://0.0.0.0:4000/Coffee-Farm-Deck/</link>
+    <description>News and updates from Coffee Farm.</description>
+    <atom:link href="http://0.0.0.0:4000/Coffee-Farm-Deck/instagram-feed.xml" rel="self" type="application/rss+xml" xmlns:atom="http://www.w3.org/2005/Atom" />
+    
+    
+  </channel>
+</rss>

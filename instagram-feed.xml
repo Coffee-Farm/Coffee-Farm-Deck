@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /instagram-feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ site.title | default: "Coffee Farm" | xml_escape }} Instagram posts</title>
+    <link>{{ site.url | append: site.baseurl | append: "/" | xml_escape }}</link>
+    <description>News and updates from Coffee Farm.</description>
+    <atom:link href="{{ "/instagram-feed.xml" | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" xmlns:atom="http://www.w3.org/2005/Atom" />
+    {% assign instagram_posts = site.posts | where: "instagram", true %}
+    {% for post in instagram_posts %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post.url | absolute_url | xml_escape }}</link>
+      <guid isPermaLink="true">{{ post.url | absolute_url | xml_escape }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description>{{ post.content | xml_escape }}</description>
+      {% if post.image %}
+      <enclosure url="{{ post.image | absolute_url | xml_escape }}" length="0" type="image/jpeg" />
+      {% endif %}
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

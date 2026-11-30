@@ -1,0 +1,73 @@
+---
+layout: null
+permalink: /news.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263a2d">
+  <meta name="description" content="The latest news and updates from Coffee Farm.">
+  <title>News — Coffee Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html#top" aria-label="Coffee Farm home">
+      <img class="brand-logo" src="assets/Coffee Farm Logo Black.jpg" alt="">
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html#coffee">Shop coffee</a>
+      <a href="index.html#wholesale">Wholesale</a>
+      <a href="index.html#green-coffee">Green coffee</a>
+      <a href="index.html#our-story">Our story</a>
+      <a href="news.html" aria-current="page">News</a>
+    </nav>
+    <a class="header-cta" href="mailto:sales@coffee-farm.co.uk">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="news-section">
+      <div class="news-heading">
+        <p class="eyebrow">From Coffee Farm</p>
+        <h1>News from Muyumbu</h1>
+        <p class="section-lead">Updates From Our Coffee-Growing Community in Rwanda</p>
+      </div>
+      <div class="news-list">
+        {% for post in site.posts %}
+        <article class="news-post">
+          {% if post.video %}
+          <video class="news-post-video" controls preload="metadata" aria-label="{{ post.title | escape }}">
+            <source src="{{ post.video | relative_url }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          {% else %}
+          {% if post.image %}
+          <img class="news-post-image" src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
+          {% endif %}
+          {% endif %}
+          <div class="news-post-copy">
+            <time class="news-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            <h2>{{ post.title | escape }}</h2>
+            <div class="news-post-content">{{ post.content }}</div>
+          </div>
+        </article>
+        {% else %}
+        <p class="news-empty">There are no news posts yet. Please check back soon.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html#top" aria-label="Coffee Farm home"><img class="brand-logo" src="assets/Coffee Farm Logo Black.jpg" alt=""></a>
+    <p>Specialty coffee from Rwanda, with value shared with the people who grow it.</p>
+    <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
