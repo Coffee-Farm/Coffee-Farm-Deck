@@ -43,7 +43,7 @@ permalink: /news.html
         <article class="news-post">
           {% if post.video %}
           <video class="news-post-video" controls preload="metadata" aria-label="{{ post.title | escape }}">
-            <source src="{{ post.video | relative_url }}" type="video/mp4">
+            <source src="{{ post.video }}" type="video/mp4">
             Your browser does not support the video tag.
           </video>
           {% else %}
