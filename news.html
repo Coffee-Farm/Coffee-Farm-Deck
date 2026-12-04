@@ -48,7 +48,7 @@ permalink: /news.html
           </video>
           {% else %}
           {% if post.image %}
-          <img class="news-post-image" src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">
+          <img class="news-post-image" src="{{ post.image }}" alt="{{ post.title | escape }}" loading="lazy">
           {% endif %}
           {% endif %}
           <div class="news-post-copy">
